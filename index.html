@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ainafuture — Fashion & Cute Finds</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-50: #FFF0F3;
+    --pink-100: #FFD6E0;
+    --pink-200: #FFB3C6;
+    --pink-300: #FF85A1;
+    --pink-400: #E8637E;
+    --pink-500: #C84B65;
+    --brown: #4A2C2A;
+    --brown-light: #7B4F4D;
+    --cream: #FFF8F5;
+    --cream-dark: #F5EBE8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--cream);
+    color: var(--brown);
+    min-height: 100vh;
+  }
+
+  /* Decorative background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(circle at 10% 20%, rgba(255,182,193,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(255,182,193,0.12) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(255,240,243,0.5) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 16px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 40px 20px 32px;
+  }
+
+  .logo-wrapper {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .logo-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--pink-50);
+    border: 3px solid var(--pink-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 20px rgba(232,99,126,0.15);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .logo-af {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-style: italic;
+    color: var(--pink-300);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .logo-hearts {
+    position: absolute;
+    font-size: 10px;
+    color: var(--pink-300);
+  }
+  .logo-hearts.tl { top: 16px; left: 16px; }
+  .logo-hearts.tr { top: 16px; right: 16px; }
+
+  .site-name {
+    font-family: 'Nunito', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--brown);
+    letter-spacing: -0.3px;
+  }
+
+  .site-tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--pink-200);
+    color: var(--pink-500);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  .site-tagline span { font-size: 14px; }
+
+  .site-desc {
+    margin-top: 12px;
+    color: var(--brown-light);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    margin: 0 auto 28px;
+    max-width: 480px;
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 13px 20px 13px 46px;
+    border: 1.5px solid var(--pink-200);
+    border-radius: 50px;
+    background: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--brown);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-wrap input::placeholder { color: var(--pink-300); }
+  .search-wrap input:focus {
+    border-color: var(--pink-300);
+    box-shadow: 0 0 0 3px rgba(255,133,161,0.15);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--pink-300);
+    font-size: 17px;
+    pointer-events: none;
+  }
+
+  /* FILTER TABS */
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .filter-btn {
+    padding: 7px 18px;
+    border-radius: 50px;
+    border: 1.5px solid var(--pink-200);
+    background: #fff;
+    color: var(--brown-light);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--pink-300);
+    border-color: var(--pink-300);
+    color: #fff;
+  }
+
+  /* SECTION HEADING */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--brown);
+    margin-bottom: 16px;
+    padding-left: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 20px;
+    background: var(--pink-300);
+    border-radius: 2px;
+  }
+
+  /* PRODUCT GRID */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: 20px;
+    border: 1.5px solid var(--pink-100);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(232,99,126,0.14);
+    border-color: var(--pink-200);
+  }
+
+  .card-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--pink-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-img-placeholder {
+    font-size: 40px;
+    opacity: 0.5;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--pink-300);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .card-body {
+    padding: 12px 14px 14px;
+  }
+
+  .card-category {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--pink-400);
+    margin-bottom: 4px;
+  }
+
+  .card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.4;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--pink-400);
+  }
+
+  .card-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 8px;
+    background: var(--pink-50);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pink-400);
+    transition: background 0.2s;
+  }
+
+  .product-card:hover .card-cta {
+    background: var(--pink-200);
+  }
+
+  /* STATS BANNER */
+  .stats-banner {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    background: #fff;
+    border: 1.5px solid var(--pink-100);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--pink-400);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--brown-light);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 20px;
+    color: var(--brown-light);
+    font-size: 13px;
+    border-top: 1px dashed var(--pink-200);
+    margin-top: 20px;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--pink-300);
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--brown-light);
+    display: none;
+  }
+
+  .empty-state .emoji { font-size: 40px; margin-bottom: 12px; }
+
+  /* Count badge */
+  .count-badge {
+    background: var(--cream-dark);
+    color: var(--brown-light);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 480px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .site-name { font-size: 24px; }
+    .logo-circle { width: 90px; height: 90px; }
+    .logo-af { font-size: 38px; }
+    .stats-banner { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <header>
+    <div class="logo-wrapper">
+      <div class="logo-circle">
+        <div class="logo-hearts tl">♥</div>
+        <div class="logo-hearts tr">♥</div>
+        <div class="logo-af">af</div>
+      </div>
+      <div class="site-name">ainafuture</div>
+      <div class="site-tagline">
+        <span>🛍️</span> Fashion & Cute Finds
+      </div>
+      <p class="site-desc">Rekomendasi bagus, harga mulus ✨</p>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats-banner">
+    <div class="stat-item">
+      <div class="stat-number" id="total-count">100</div>
+      <div class="stat-label">Produk Pilihan</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">⭐ 4.8+</div>
+      <div class="stat-label">Rating Rata-rata</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">💸</div>
+      <div class="stat-label">Harga Terjangkau</div>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Cari produk favorit kamu...">
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="filter-tabs">
+    <button class="filter-btn active" data-cat="all">Semua</button>
+    <button class="filter-btn" data-cat="fashion">👗 Fashion</button>
+    <button class="filter-btn" data-cat="tas">👜 Tas</button>
+    <button class="filter-btn" data-cat="aksesoris">💍 Aksesoris</button>
+    <button class="filter-btn" data-cat="sepatu">👟 Sepatu</button>
+    <button class="filter-btn" data-cat="cute">🧸 Cute Finds</button>
+  </div>
+
+  <!-- PRODUCT GRID -->
+  <div class="section-title">
+    Produk Rekomendasi 
+    <span class="count-badge" id="showing-count">100 produk</span>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+  <div class="empty-state" id="emptyState">
+    <div class="emoji">🔍</div>
+    <div>Produk tidak ditemukan.<br>Coba kata kunci lain ya~</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">ainafuture</div>
+    <p style="margin-top:6px;">Fashion & Cute Finds · Shopee Affiliate</p>
+    <p style="margin-top:4px; font-size:12px;">Link di atas adalah link afiliasi Shopee ♥</p>
+  </footer>
+</div>
+
+<script>
+// =====================================================
+// DATA PRODUK — Edit link Shopee kamu di sini!
+// Ganti "YOUR_SHOPEE_LINK_HERE" dengan link afiliasi asli
+// =====================================================
+const products = [
+  // FASHION (20 produk)
+  { id:1, title:"Sweater Rajut Pastel Oversize", category:"fashion", price:"Rp 89.000", badge:"Terlaris", emoji:"🩷", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:2, title:"Dress Floral Midi Cottagecore", category:"fashion", price:"Rp 125.000", badge:"", emoji:"🌸", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:3, title:"Blouse Ribbon Bow Korean Style", category:"fashion", price:"Rp 79.000", badge:"Diskon", emoji:"🎀", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:4, title:"Rok Mini Pleated Aesthetic", category:"fashion", price:"Rp 95.000", badge:"", emoji:"👗", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:5, title:"Cardigan Panjang Soft Girl", category:"fashion", price:"Rp 110.000", badge:"Terlaris", emoji:"🧶", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:6, title:"Kemeja Linen Casual Wanita", category:"fashion", price:"Rp 85.000", badge:"", emoji:"👚", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:7, title:"Celana Kulot High Waist", category:"fashion", price:"Rp 98.000", badge:"Baru", emoji:"👖", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:8, title:"Set Crop Top + Rok Plaid", category:"fashion", price:"Rp 145.000", badge:"Set", emoji:"✨", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:9, title:"Hoodie Cute Print Unisex", category:"fashion", price:"Rp 135.000", badge:"", emoji:"🐻", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:10, title:"Dress Knit Mini Sleeveless", category:"fashion", price:"Rp 105.000", badge:"Diskon", emoji:"🌷", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:11, title:"Baju Tidur Satin Set Piyama", category:"fashion", price:"Rp 115.000", badge:"", emoji:"🌙", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:12, title:"Atasan Tube Bodycon Wanita", category:"fashion", price:"Rp 75.000", badge:"Terlaris", emoji:"💕", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:13, title:"Jaket Denim Vintage Washed", category:"fashion", price:"Rp 185.000", badge:"", emoji:"🫐", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:14, title:"Dress Bustier Maxi Elegant", category:"fashion", price:"Rp 165.000", badge:"Baru", emoji:"🌺", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:15, title:"Set Baju Olahraga Wanita", category:"fashion", price:"Rp 130.000", badge:"", emoji:"🏃‍♀️", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:16, title:"Blouse Chiffon Puff Sleeve", category:"fashion", price:"Rp 92.000", badge:"", emoji:"🎀", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:17, title:"Rok Satin Midi Glossy", category:"fashion", price:"Rp 118.000", badge:"Terlaris", emoji:"💫", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:18, title:"Jumpsuit Wanita Casual", category:"fashion", price:"Rp 155.000", badge:"", emoji:"🌻", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:19, title:"Atasan Lace Romantis", category:"fashion", price:"Rp 88.000", badge:"Baru", emoji:"🌹", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:20, title:"Dress Ruffle Shoulder Off", category:"fashion", price:"Rp 138.000", badge:"Diskon", emoji:"🌸", link:"YOUR_SHOPEE_LINK_HERE" },
+
+  // TAS (20 produk)
+  { id:21, title:"Tote Bag Kanvas Aesthetic", category:"tas", price:"Rp 65.000", badge:"Terlaris", emoji:"🛍️", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:22, title:"Mini Bag Bow Kawaii", category:"tas", price:"Rp 89.000", badge:"", emoji:"🎀", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:23, title:"Tas Ransel Wanita Cute", category:"tas", price:"Rp 145.000", badge:"Baru", emoji:"🐰", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:24, title:"Sling Bag Kulit Mini", category:"tas", price:"Rp 115.000", badge:"", emoji:"💼", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:25, title:"Tas Anyaman Pantai Rotan", category:"tas", price:"Rp 75.000", badge:"Diskon", emoji:"🌴", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:26, title:"Bucket Bag Kulit Vegan", category:"tas", price:"Rp 135.000", badge:"", emoji:"🌸", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:27, title:"Tas Clutch Pesta Glitter", category:"tas", price:"Rp 85.000", badge:"Terlaris", emoji:"✨", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:28, title:"Crossbody Bag Chain Strap", category:"tas", price:"Rp 125.000", badge:"", emoji:"⛓️", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:29, title:"Totebag Canvas Motif Lucu", category:"tas", price:"Rp 55.000", badge:"Baru", emoji:"🌈", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:30, title:"Dompet Wanita Kulit Panjang", category:"tas", price:"Rp 79.000", badge:"", emoji:"💳", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:31, title:"Tas Jinjing Tweed Elegan", category:"tas", price:"Rp 165.000", badge:"", emoji:"💕", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:32, title:"Pouch Kosmetik Lucu Bear", category:"tas", price:"Rp 45.000", badge:"Terlaris", emoji:"🧸", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:33, title:"Gym Bag Wanita Sporty", category:"tas", price:"Rp 98.000", badge:"", emoji:"💪", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:34, title:"Tas Bulat Round Bag Unik", category:"tas", price:"Rp 105.000", badge:"Baru", emoji:"🔴", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:35, title:"Mini Backpack Anak Kucing", category:"tas", price:"Rp 95.000", badge:"", emoji:"🐱", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:36, title:"Tas Belanja Jumbo Foldable", category:"tas", price:"Rp 38.000", badge:"Diskon", emoji:"🛒", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:37, title:"Shoulder Bag Retro Y2K", category:"tas", price:"Rp 115.000", badge:"Terlaris", emoji:"🌟", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:38, title:"Dompet Koin Zipper Lucu", category:"tas", price:"Rp 35.000", badge:"", emoji:"🌷", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:39, title:"Tas Kulit Trapeze Medium", category:"tas", price:"Rp 185.000", badge:"", emoji:"🤎", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:40, title:"Wristlet Bag Satin Pita", category:"tas", price:"Rp 68.000", badge:"Baru", emoji:"🎀", link:"YOUR_SHOPEE_LINK_HERE" },
+
+  // AKSESORIS (20 produk)
+  { id:41, title:"Headband Bow Satin Korea", category:"aksesoris", price:"Rp 25.000", badge:"Terlaris", emoji:"🎀", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:42, title:"Set Cincin Aesthetic Silver", category:"aksesoris", price:"Rp 55.000", badge:"", emoji:"💍", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:43, title:"Kalung Rantai Butterfly", category:"aksesoris", price:"Rp 45.000", badge:"Baru", emoji:"🦋", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:44, title:"Anting Pearl Drop Elegan", category:"aksesoris", price:"Rp 38.000", badge:"", emoji:"✨", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:45, title:"Hair Clip Claw Besar Y2K", category:"aksesoris", price:"Rp 29.000", badge:"Terlaris", emoji:"🌸", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:46, title:"Scrunchie Satin Set 5pcs", category:"aksesoris", price:"Rp 35.000", badge:"Set", emoji:"🎀", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:47, title:"Gelang Beaded Pastel", category:"aksesoris", price:"Rp 28.000", badge:"", emoji:"📿", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:48, title:"Kacamata Cat Eye Vintage", category:"aksesoris", price:"Rp 75.000", badge:"Baru", emoji:"😎", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:49, title:"Pin Enamel Aesthetic Set", category:"aksesoris", price:"Rp 42.000", badge:"", emoji:"🌈", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:50, title:"Ikat Pinggang Chain Wanita", category:"aksesoris", price:"Rp 55.000", badge:"Diskon", emoji:"⛓️", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:51, title:"Barrette Klip Rambut Bunga", category:"aksesoris", price:"Rp 22.000", badge:"Terlaris", emoji:"🌺", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:52, title:"Choker Velvet Klasik", category:"aksesoris", price:"Rp 32.000", badge:"", emoji:"🖤", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:53, title:"Jam Tangan Wanita Cute", category:"aksesoris", price:"Rp 125.000", badge:"Baru", emoji:"⌚", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:54, title:"Topi Bucket Pastel Lucu", category:"aksesoris", price:"Rp 65.000", badge:"", emoji:"🪣", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:55, title:"Kacamata Oval Aesthetic", category:"aksesoris", price:"Rp 85.000", badge:"Terlaris", emoji:"🌟", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:56, title:"Bando Rambut Lucu Bear", category:"aksesoris", price:"Rp 28.000", badge:"", emoji:"🐻", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:57, title:"Set Kalung + Anting Pearl", category:"aksesoris", price:"Rp 68.000", badge:"Set", emoji:"💎", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:58, title:"Gelang Charm Aesthetic", category:"aksesoris", price:"Rp 45.000", badge:"Baru", emoji:"💕", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:59, title:"Sunglasses Retro Square", category:"aksesoris", price:"Rp 92.000", badge:"", emoji:"😎", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:60, title:"Hair Ribbon Satin Panjang", category:"aksesoris", price:"Rp 18.000", badge:"Terlaris", emoji:"🎀", link:"YOUR_SHOPEE_LINK_HERE" },
+
+  // SEPATU (20 produk)
+  { id:61, title:"Mary Jane Flatform Cute", category:"sepatu", price:"Rp 185.000", badge:"Terlaris", emoji:"👟", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:62, title:"Sneakers Platform Chunky", category:"sepatu", price:"Rp 225.000", badge:"Baru", emoji:"👟", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:63, title:"Sandal Strappy Heels", category:"sepatu", price:"Rp 155.000", badge:"", emoji:"👠", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:64, title:"Slip On Mule Wanita", category:"sepatu", price:"Rp 135.000", badge:"Diskon", emoji:"🩴", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:65, title:"Boots Ankle Cute Zipper", category:"sepatu", price:"Rp 265.000", badge:"Baru", emoji:"🥾", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:66, title:"Ballet Flat Ribbon Korea", category:"sepatu", price:"Rp 145.000", badge:"Terlaris", emoji:"🩰", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:67, title:"Wedge Sandal Anyaman", category:"sepatu", price:"Rp 165.000", badge:"", emoji:"🌴", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:68, title:"Oxford Shoes Vintage", category:"sepatu", price:"Rp 195.000", badge:"Baru", emoji:"👞", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:69, title:"Mules Kulit Low Heels", category:"sepatu", price:"Rp 178.000", badge:"", emoji:"👡", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:70, title:"Slingback Pointed Toe", category:"sepatu", price:"Rp 155.000", badge:"Terlaris", emoji:"✨", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:71, title:"Platform Loafer Y2K", category:"sepatu", price:"Rp 215.000", badge:"Baru", emoji:"🌟", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:72, title:"Flat Sandal Strap Simple", category:"sepatu", price:"Rp 85.000", badge:"Diskon", emoji:"🩴", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:73, title:"Sneakers Canvas Polos", category:"sepatu", price:"Rp 135.000", badge:"", emoji:"👟", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:74, title:"Boots Panjang Knee High", category:"sepatu", price:"Rp 325.000", badge:"", emoji:"🥾", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:75, title:"Heels Block Square Toe", category:"sepatu", price:"Rp 185.000", badge:"Terlaris", emoji:"👠", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:76, title:"Slip On Karet Lucu Print", category:"sepatu", price:"Rp 65.000", badge:"Murah", emoji:"🌸", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:77, title:"Clogs Wanita Trendy", category:"sepatu", price:"Rp 145.000", badge:"Baru", emoji:"🪵", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:78, title:"Sneakers Retro 90s Style", category:"sepatu", price:"Rp 245.000", badge:"", emoji:"🎮", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:79, title:"Sandal Flatform Floral", category:"sepatu", price:"Rp 115.000", badge:"Diskon", emoji:"🌺", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:80, title:"Flat Mules Fluffy Bulu", category:"sepatu", price:"Rp 95.000", badge:"Terlaris", emoji:"🐏", link:"YOUR_SHOPEE_LINK_HERE" },
+
+  // CUTE FINDS (20 produk)
+  { id:81, title:"Boneka Plushie Kelinci Jumbo", category:"cute", price:"Rp 145.000", badge:"Terlaris", emoji:"🐰", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:82, title:"Cermin Meja Aesthetic Pink", category:"cute", price:"Rp 85.000", badge:"", emoji:"🪞", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:83, title:"Lampu LED Dekorasi Kamar", category:"cute", price:"Rp 65.000", badge:"Baru", emoji:"💡", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:84, title:"Stationery Set Cute Korea", category:"cute", price:"Rp 55.000", badge:"Set", emoji:"✏️", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:85, title:"Journal Binder Aesthetic", category:"cute", price:"Rp 75.000", badge:"Terlaris", emoji:"📓", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:86, title:"Botol Minum Lucu Bear", category:"cute", price:"Rp 89.000", badge:"", emoji:"🐻", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:87, title:"Sticker Pack Kawaii", category:"cute", price:"Rp 22.000", badge:"Murah", emoji:"🌸", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:88, title:"Tempat Pensil Silikon Lucu", category:"cute", price:"Rp 45.000", badge:"", emoji:"✏️", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:89, title:"Piggy Bank Celengan Cute", category:"cute", price:"Rp 68.000", badge:"Baru", emoji:"🐷", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:90, title:"Cushion Bantal Sofa Lucu", category:"cute", price:"Rp 95.000", badge:"", emoji:"🛋️", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:91, title:"Gelas Aesthetic Pastel", category:"cute", price:"Rp 58.000", badge:"Terlaris", emoji:"☕", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:92, title:"Foto Kaca Polaroid Frame", category:"cute", price:"Rp 35.000", badge:"", emoji:"📸", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:93, title:"Planner Bulanan Aesthetic", category:"cute", price:"Rp 48.000", badge:"Baru", emoji:"📅", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:94, title:"Set Lilin Aromaterapi", category:"cute", price:"Rp 75.000", badge:"", emoji:"🕯️", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:95, title:"Masker Wajah Sheet Mask", category:"cute", price:"Rp 28.000", badge:"Diskon", emoji:"🧖‍♀️", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:96, title:"Laptop Case Sleeve Lucu", category:"cute", price:"Rp 88.000", badge:"", emoji:"💻", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:97, title:"Phone Case Aesthetic Bunga", category:"cute", price:"Rp 45.000", badge:"Terlaris", emoji:"📱", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:98, title:"Keychain Gantungan Lucu", category:"cute", price:"Rp 25.000", badge:"Murah", emoji:"🗝️", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:99, title:"Set Skincare Holika", category:"cute", price:"Rp 115.000", badge:"Baru", emoji:"🧴", link:"YOUR_SHOPEE_LINK_HERE" },
+  { id:100, title:"Buku Resep Aesthetic DIY", category:"cute", price:"Rp 58.000", badge:"", emoji:"📖", link:"YOUR_SHOPEE_LINK_HERE" },
+];
+
+// =====================================================
+// RENDER & FILTER LOGIC
+// =====================================================
+const grid = document.getElementById('productGrid');
+const emptyState = document.getElementById('emptyState');
+const showingCount = document.getElementById('showing-count');
+let currentCat = 'all';
+let currentSearch = '';
+
+function renderCards(list) {
+  if (list.length === 0) {
+    grid.innerHTML = '';
+    emptyState.style.display = 'block';
+    showingCount.textContent = '0 produk';
+    return;
+  }
+  emptyState.style.display = 'none';
+  showingCount.textContent = list.length + ' produk';
+
+  grid.innerHTML = list.map(p => `
+    <a class="product-card" href="${p.link}" target="_blank" rel="nofollow noopener">
+      <div class="card-img">
+        <div class="card-img-placeholder">${p.emoji}</div>
+        ${p.badge ? `<div class="card-badge">${p.badge}</div>` : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-category">${getCatLabel(p.category)}</div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-price">${p.price}</div>
+        <div class="card-cta">🛍️ Beli di Shopee</div>
+      </div>
+    </a>
+  `).join('');
+}
+
+function getCatLabel(cat) {
+  const map = { fashion:'👗 Fashion', tas:'👜 Tas', aksesoris:'💍 Aksesoris', sepatu:'👟 Sepatu', cute:'🧸 Cute Finds' };
+  return map[cat] || cat;
+}
+
+function filterProducts() {
+  let list = products;
+  if (currentCat !== 'all') list = list.filter(p => p.category === currentCat);
+  if (currentSearch.trim()) {
+    const q = currentSearch.toLowerCase();
+    list = list.filter(p => p.title.toLowerCase().includes(q));
+  }
+  renderCards(list);
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    filterProducts();
+  });
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentSearch = e.target.value;
+  filterProducts();
+});
+
+renderCards(products);
+</script>
+</body>
+</html>
